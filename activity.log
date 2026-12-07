@@ -1,0 +1,67 @@
+USER_REGISTERED | test1796143200@example.com
+USER_LOGIN | test1796143200@example.com
+USER_LOGIN | admin@pakcare.pk
+HOSPITAL_CREATED | Test Hospital
+HOSPITAL_UPDATED | 1
+DOCTOR_CREATED | Dr Test
+DONOR_CREATED | Test Donor
+EMERGENCY_SUBMITTED | Medical emergency - Lahore
+EMERGENCY_STATUS_UPDATED | 1 Under Review
+HOSPITAL_DELETED | 1
+EMERGENCY_DELETED | 1
+USER_LOGIN | test1796143200@example.com
+USER_LOGIN | admin@pakcare.pk
+DONOR_REGISTERED | AB+ - Lahore
+DOCTOR_CREATED | Doctor CRUD
+DONOR_CREATED | Donor CRUD
+USER_LOGIN | test1796143200@example.com
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | admin@pakcare.pk
+DOCTOR_CREATED | Final Test Doctor
+DONOR_CREATED | Final Test Donor
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | admin@pakcare.pk
+HOSPITAL_CREATED | Test Care Hospital
+HOSPITAL_UPDATED | 2
+HOSPITAL_DELETED | 2
+USER_REGISTERED | samnababarji@gmail.com
+USER_REGISTERED | demo1998537323@pakcare.test
+USER_LOGIN | demo1998537323@pakcare.test
+USER_REGISTERED | demo1183918036@pakcare.test
+USER_LOGIN | demo1183918036@pakcare.test
+EMERGENCY_SUBMITTED | Hospital assistance - Lahore
+USER_LOGIN | admin@pakcare.pk
+EMERGENCY_STATUS_UPDATED | 2 Under Review
+HOSPITAL_CREATED | Acceptance Demo Hospital
+HOSPITAL_UPDATED | 6
+HOSPITAL_DELETED | 6
+DOCTOR_CREATED | Acceptance Demo Doctor
+DONOR_CREATED | Acceptance Demo Donor
+USER_REGISTERED | accept547581405@pakcare.test
+USER_LOGIN | accept547581405@pakcare.test
+EMERGENCY_SUBMITTED | Hospital assistance - Lahore
+USER_LOGIN | admin@pakcare.pk
+EMERGENCY_STATUS_UPDATED | 3 Resolved
+HOSPITAL_CREATED | Final Demo Hospital
+HOSPITAL_UPDATED | 7
+HOSPITAL_DELETED | 7
+DOCTOR_CREATED | Final Demo Doctor
+DONOR_CREATED | Final Demo Donor
+DONOR_DELETED | 8 9
+EMERGENCY_DELETED | 3
+USER_LOGIN | admin@pakcare.pk
+DONOR_DELETED | 8
+DONOR_DELETED | 9
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | admin@pakcare.pk
+USER_REGISTERED | test-remove-location@example.com
+USER_REGISTERED | audit-test@example.com
+USER_LOGIN | audit-test@example.com
+USER_LOGIN | admin@pakcare.pk
+USER_LOGIN | audit-test@example.com
+USER_LOGIN | audit-test@example.com
+EMERGENCY_SUBMITTED | Medical emergency - Lahore
+USER_LOGIN | audit-test@example.com
