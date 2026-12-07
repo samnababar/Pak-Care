@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PakCare - Smart Health & Emergency Assistance</title>
+  <meta name="description" content="Find hospitals and doctors, locate blood donor assistance, and submit emergency requests in Pakistan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=4">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="nav-shell">
+      <button class="brand" data-view="home" aria-label="PakCare home">
+        <span class="brand-mark">+</span>
+        <span><strong>PakCare</strong><small>Health Assistance</small></span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <button data-view="home">Home</button>
+        <button data-view="hospitals">Hospitals</button>
+        <button data-view="donors">Blood Donors</button>
+        <button data-view="doctors">Doctors</button>
+        <button data-view="contacts">Emergency</button>
+        <button data-view="about">About</button>
+      </nav>
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-ghost" data-view="login">Log in</button>
+        <button class="btn btn-primary" data-view="register">Get started</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="hero" data-section="home">
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow"><span></span> Trusted healthcare assistance</span>
+          <h1>Your Health. Your Safety. <em>Our Priority.</em></h1>
+          <p>Quickly find hospitals, connect with blood donor information, explore doctors and organize emergency assistance across Pakistan.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-large" data-view="hospitals"><span>Find Hospitals</span><b>→</b></button>
+            <button class="btn btn-white btn-large" data-view="contacts"><span>Emergency Help</span></button>
+          </div>
+          <div class="trust-row">
+            <div class="trust-icon">✓</div>
+            <div><strong>Reliable information</strong><small>Verified emergency source links</small></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="status-card card-doctor">
+            <span class="mini-avatar">DR</span>
+            <div><strong>Doctor Directory</strong><small>Specialists near you</small></div>
+            <span class="status-dot"></span>
+          </div>
+          <div class="medical-illustration">
+            <div class="pulse-ring"></div>
+            <div class="cross-mark">+</div>
+            <div class="health-chip chip-one">Emergency<br><strong>24/7</strong></div>
+            <div class="health-chip chip-two">Blood<br><strong>Donors</strong></div>
+          </div>
+          <div class="status-card card-blood">
+            <span class="blood-drop">●</span>
+            <div><strong>Blood Assistance</strong><small>Search by group and city</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quick-services" data-section="home">
+      <div class="container">
+        <div class="section-heading centered">
+          <span class="eyebrow"><span></span> How can we help?</span>
+          <h2>Essential healthcare services</h2>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">H</div><h3>Find Hospitals</h3><p>Search hospital information by name and city.</p><button data-view="hospitals">Explore hospitals →</button></article>
+          <article class="service-card"><div class="service-icon blood">●</div><h3>Blood Donors</h3><p>Filter voluntary donor records by blood group and location.</p><button data-view="donors">Find a donor →</button></article>
+          <article class="service-card"><div class="service-icon doctor">DR</div><h3>Doctor Directory</h3><p>Browse specialists and their hospital affiliations.</p><button data-view="doctors">Browse doctors →</button></article>
+          <article class="service-card emergency"><div class="service-icon alert">!</div><h3>Emergency Request</h3><p>Submit and track an assistance request in your account.</p><button data-view="emergency">Get assistance →</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band" data-section="home">
+      <div class="container feature-grid">
+        <div><span class="eyebrow light"><span></span> One organized platform</span><h2>Help when it matters most.</h2><p>PakCare organizes healthcare assistance information so users can act with clarity while official emergency authorities remain the primary response channel.</p></div>
+        <button class="btn btn-white" data-view="register">Create an account →</button>
+      </div>
+    </section>
+
+    <section class="page-section hidden" data-section="hospitals">
+      <div class="container">
+        <div class="page-heading"><div><span class="eyebrow"><span></span> Hospital finder</span><h1>Find a hospital</h1><p>Search by name or city. Verify details with the facility before use.</p></div></div>
+        <div class="privacy-note"><strong>Demonstration data:</strong> Records with the “Demo record” label are fictional university-project examples, not confirmed healthcare providers.</div>
+        <form class="search-panel" id="hospitalSearch" data-location-group>
+          <label>Province / Territory<select name="province" data-location-province><option value="">Loading...</option></select></label>
+          <label>City<select name="city" data-location-city><option value="">Select province first</option></select></label>
+          <label>Hospital name<input name="name" placeholder="Search hospital"></label>
+          <label>Category<select name="category"><option value="">All categories</option><option>Government teaching hospital</option><option>DHQ hospital</option><option>THQ hospital</option><option>Rural Health Centre</option><option>Basic Health Unit</option><option>Government dispensary</option><option>Government specialist hospital</option><option>Public medical centre</option></select></label>
+          <label>Medical services / specialties<input name="services" placeholder="e.g. cardiology"></label>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="record-grid" id="hospitalResults"></div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" data-section="donors">
+      <div class="container">
+        <div class="page-heading"><div><span class="eyebrow"><span></span> Voluntary donor records</span><h1>Blood donor finder</h1></div></div>
+        <div class="privacy-note"><strong>Safety notice:</strong> Listing does not confirm medical eligibility or current availability. Professional medical screening is required before donation.</div>
+        <form class="search-panel" id="donorSearch" data-location-group>
+          <label>Blood group<select name="blood_group"><option value="">All groups</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+          <label>Province / Territory<select name="province" data-location-province><option value="">Loading...</option></select></label>
+          <label>City<select name="city" data-location-city><option value="">Select province first</option></select></label>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <details class="record-card" style="margin-bottom:20px">
+          <summary><strong>Voluntarily register as a blood donor</strong></summary>
+          <form id="donorRegisterForm" class="form-grid" data-location-group style="margin-top:16px">
+            <label>Full name<input name="name" required></label>
+            <label>Blood group<select name="blood_group" required><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+            <label>Province / Territory<select name="province" data-location-province required><option value="">Loading...</option></select></label>
+            <label>City<select name="city" data-location-city required><option value="">Select province first</option></select></label>
+            <label>Location<input name="location" required></label>
+            <label>Contact<input name="contact"></label>
+            <label>Share contact consent<select name="consent"><option value="false">No</option><option value="true">Yes</option></select></label>
+            <button class="btn btn-primary full" type="submit">Submit registration</button>
+            <p class="form-message full" id="donorRegisterMessage"></p>
+          </form>
+        </details>
+        <div class="record-grid" id="donorResults"></div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" data-section="doctors">
+      <div class="container">
+        <div class="page-heading"><div><span class="eyebrow"><span></span> Doctor directory</span><h1>Find the right specialist</h1></div></div>
+        <div class="privacy-note"><strong>Demonstration data:</strong> Doctor entries marked as demo records are fictional and are not verified medical practitioners.</div>
+        <form class="search-panel" id="doctorSearch" data-location-group>
+          <label>Province / Territory<select name="province" data-location-province><option value="">Loading...</option></select></label>
+          <label>City<select name="city" data-location-city><option value="">Select province first</option></select></label>
+          <label>Doctor name<input name="name" placeholder="Search name"></label>
+          <label>Specialization<select name="specialization" id="doctorSpecialization"><option value="">All specializations</option></select></label>
+          <label>Hospital affiliation<input name="hospital" placeholder="Hospital name"></label>
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+        <div class="record-grid" id="doctorResults"></div>
+      </div>
+    </section>
+
+    <section class="page-section hidden" data-section="contacts">
+      <div class="emergency-hero">
+        <div class="container emergency-hero-inner">
+          <span class="emergency-kicker">24/7 Emergency Directory</span>
+          <h1>Pakistan Emergency Assistance</h1>
+          <p>Find official medical and rescue services for your location.</p>
+        </div>
+      </div>
+      <div class="container emergency-page">
+        <div class="urgent-banner emergency-warning">
+          <strong>Medical emergency?</strong>
+          <span>Contact the relevant official emergency service or visit the nearest emergency department immediately. PakCare does not dispatch ambulances or provide emergency medical treatment.</span>
+        </div>
+
+        <div class="emergency-category-grid" id="emergencyCategoryCards">
+          <button type="button" class="emergency-category-card active" data-category="">
+            <span class="emergency-category-icon">+</span><strong>All services</strong><small>View emergency contacts</small>
+          </button>
+          <button type="button" class="emergency-category-card" data-category="Ambulance &amp; Medical Rescue">
+            <span class="emergency-category-icon ambulance">+</span><strong>Ambulance &amp; Medical Rescue</strong><small>Immediate medical transport</small>
+          </button>
+          <button type="button" class="emergency-category-card" data-category="Government Hospital Emergency Departments">
+            <span class="emergency-category-icon hospital">H</span><strong>Government Hospitals</strong><small>Emergency departments</small>
+          </button>
+          <button type="button" class="emergency-category-card" data-category="Fire &amp; Rescue Services">
+            <span class="emergency-category-icon fire">F</span><strong>Fire &amp; Rescue</strong><small>Fire and rescue response</small>
+          </button>
+          <button type="button" class="emergency-category-card" data-category="Women &amp; Child Medical Assistance">
+            <span class="emergency-category-icon women">W</span><strong>Women &amp; Child Assistance</strong><small>Specialized medical help</small>
+          </button>
+          <button type="button" class="emergency-category-card" data-category="Blood Emergency Assistance">
+            <span class="emergency-category-icon blood">B</span><strong>Blood Emergency</strong><small>Blood and transfusion support</small>
+          </button>
+          <button type="button" class="emergency-category-card" data-category="Disaster &amp; Medical Relief">
+            <span class="emergency-category-icon disaster">D</span><strong>Disaster &amp; Medical Relief</strong><small>Community relief support</small>
+          </button>
+        </div>
+
+        <form class="emergency-filter-panel" id="contactFilter">
+          <label>Province / Territory
+            <input name="province" id="emergencyProvince" list="emergencyProvinceList" placeholder="Search province" autocomplete="off">
+            <datalist id="emergencyProvinceList"></datalist>
+          </label>
+          <label>District
+            <input name="district" id="emergencyDistrict" list="emergencyDistrictList" placeholder="Search district" autocomplete="off">
+            <datalist id="emergencyDistrictList"></datalist>
+          </label>
+          <label>City
+            <input name="city" id="emergencyCity" list="emergencyCityList" placeholder="Search city" autocomplete="off">
+            <datalist id="emergencyCityList"></datalist>
+          </label>
+          <label class="emergency-search">Search
+            <input name="search" type="search" placeholder="Search service or source">
+          </label>
+          <button class="btn btn-primary" type="submit">Search services</button>
+        </form>
+
+        <div class="emergency-results-heading">
+          <div><span class="eyebrow"><span></span> Verified directory</span><h2>Available Emergency Services</h2></div>
+          <span id="contactResultCount" class="result-count">Loading...</span>
+        </div>
+        <div class="emergency-record-grid" id="contactResults"></div>
+      </div>
+    </section>
+
+    <section class="auth-section hidden" data-section="login">
+      <div class="auth-shell">
+        <div class="auth-aside"><div class="brand brand-light"><span class="brand-mark">+</span><span><strong>PakCare</strong><small>Health Assistance</small></span></div><h2>Welcome back.</h2><p>Access your health assistance dashboard securely.</p></div>
+        <form class="auth-form" id="loginForm">
+          <div><span class="eyebrow"><span></span> Account access</span><h1>Log in</h1></div>
+          <label>Email address<input type="email" name="email" autocomplete="email" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Log in</button>
+          <p class="form-switch">No account? <button type="button" data-view="register">Create one</button></p>
+          <p class="form-message" id="loginMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="auth-section hidden" data-section="register">
+      <div class="auth-shell">
+        <div class="auth-aside"><div class="brand brand-light"><span class="brand-mark">+</span><span><strong>PakCare</strong><small>Health Assistance</small></span></div><h2>Join PakCare.</h2><p>Create your account to submit and track assistance requests.</p></div>
+        <form class="auth-form" id="registerForm">
+          <div><span class="eyebrow"><span></span> New account</span><h1>Create account</h1></div>
+          <div class="form-grid" data-location-group><label>Province / Territory<select name="province" data-location-province required><option value="">Loading...</option></select></label><label>City<select name="city" data-location-city required><option value="">Select province first</option></select></label><label>Address<input name="address" autocomplete="street-address" required></label><label>Full name<input name="name" autocomplete="name" required></label><label>Email address<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" minlength="8" autocomplete="new-password" required></label><label>Phone number<input name="phone" autocomplete="tel" required></label></div>
+          <button class="btn btn-primary btn-full" type="submit">Create account</button>
+          <p class="form-switch">Already registered? <button type="button" data-view="login">Log in</button></p>
+          <p class="form-message" id="registerMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard hidden" data-section="dashboard">
+      <aside class="sidebar"><div class="brand brand-light"><span class="brand-mark">+</span><span><strong>PakCare</strong><small>Health Assistance</small></span></div><nav><button class="active" data-dashboard="overview">Overview</button><button data-view="hospitals">Hospitals</button><button data-view="donors">Blood Donors</button><button data-view="doctors">Doctors</button><button data-view="contacts">Emergency Contacts</button><button data-dashboard="emergency">My Requests</button><button id="logoutButton">Log out</button></nav></aside>
+      <div class="dashboard-main"><header class="dashboard-header"><div><span id="dashboardRole">Welcome</span><h1 id="dashboardName">Dashboard</h1></div><button class="btn btn-primary" data-view="emergency">New request</button></header><div class="stat-grid" id="userStats"></div><div class="dashboard-grid"><section class="dashboard-panel"><h2>Recent activity</h2><div id="recentRequests"></div></section><section class="dashboard-panel"><h2>Quick actions</h2><div class="quick-actions"><button data-view="hospitals">H Find a hospital</button><button data-view="donors">● Find blood donors</button><button data-view="emergency">! Submit emergency request</button></div></section></div></div>
+    </section>
+
+    <section class="dashboard hidden" data-section="admin">
+      <aside class="sidebar"><div class="brand brand-light"><span class="brand-mark">+</span><span><strong>PakCare</strong><small>Administrator</small></span></div><nav><button class="active" data-admin="overview">Overview</button><button data-admin="users">Users</button><button data-admin="hospitals">Hospitals</button><button data-admin="doctors">Doctors</button><button data-admin="donors">Blood Donors</button><button data-admin="contacts">Emergency Contacts</button><button data-admin="emergency">Emergency Requests</button><button id="adminLogout">Log out</button></nav></aside>
+      <div class="dashboard-main"><header class="dashboard-header"><div><span>System administration</span><h1>Admin Dashboard</h1></div></header><div class="stat-grid" id="adminStats"></div><section class="dashboard-panel admin-panel"><div class="admin-toolbar"><h2 id="adminPanelTitle">Overview</h2><button class="btn btn-primary hidden" id="addAdminRecord">Add record</button></div><div id="adminContent"></div></section></div>
+    </section>
+
+    <section class="page-section hidden" data-section="emergency">
+      <div class="container narrow">
+        <div class="page-heading"><div><span class="eyebrow"><span></span> Assistance request</span><h1>Submit an emergency request</h1><p>This academic assistance platform does not dispatch emergency vehicles or contact authorities.</p></div></div>
+        <div class="urgent-banner"><strong>Urgent danger?</strong><span>Call official emergency services immediately.</span></div>
+        <form class="request-form" id="emergencyForm" data-location-group>
+          <div class="form-grid"><label>User name<input name="name" required></label><label>Contact number<input name="contact" required></label><label>Emergency category<select name="category" required><option value="">Select category</option><option>Medical emergency</option><option>Blood requirement</option><option>Hospital assistance</option><option>Other assistance</option></select></label><label>Province / Territory<select name="province" data-location-province required><option value="">Loading...</option></select></label><label>City<select name="city" data-location-city required><option value="">Select province first</option></select></label><label class="full">Location<input name="location" required></label><label class="full">Description<textarea name="description" rows="5" required></textarea></label></div>
+          <button class="btn btn-primary" type="submit">Submit request</button>
+          <p class="form-message" id="emergencyMessage"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section hidden" data-section="about">
+      <div class="container prose"><span class="eyebrow"><span></span> About PakCare</span><h1>Smart assistance for health and emergency situations</h1><p>PakCare is a university project that provides an organized digital platform for finding hospitals, exploring doctor information, searching voluntary blood donor records and submitting emergency assistance requests.</p><h2>Project scope</h2><p>The system is designed for clear public information access and role-based administration. It does not replace ambulances, doctors, rescue services or medical institutions.</p><h2>Technologies</h2><p>C++17 REST backend, SQLite persistent storage, HTML5, CSS3 and JavaScript frontend.</p></div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container footer-grid"><div><div class="brand brand-light"><span class="brand-mark">+</span><span><strong>PakCare</strong><small>Health Assistance</small></span></div><p>Your Health. Your Safety. Our Priority.</p></div><div><strong>Services</strong><button data-view="hospitals">Hospitals</button><button data-view="donors">Blood Donors</button><button data-view="doctors">Doctors</button></div><div><strong>Platform</strong><button data-view="about">About PakCare</button><button data-view="contacts">Emergency Contacts</button></div></div>
+    <div class="container footer-bottom"><span>© 2026 PakCare</span><span>Academic assistance platform</span></div>
+  </footer>
+  <dialog id="detailDialog" class="detail-dialog">
+    <button class="detail-close" type="button" onclick="document.getElementById('detailDialog').close()" aria-label="Close details">×</button>
+    <div id="detailDialogBody"></div>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="/js/app.js?v=4"></script>
+</body>
+</html>
